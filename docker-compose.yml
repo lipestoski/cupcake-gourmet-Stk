@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: cupcake-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: cupcake_db
+      MYSQL_USER: cupcake
+      MYSQL_PASSWORD: cupcake123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3306:3306"
+    volumes:
+      - cupcake_data:/var/lib/mysql
+volumes:
+  cupcake_data:

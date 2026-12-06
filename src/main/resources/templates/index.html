@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cupcake Gourmet</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">FEITO COM CARINHO</p>
+            <h1>Pequenos bolos,<br><em>grandes momentos.</em></h1>
+            <p>Escolha seus sabores favoritos e faça seu pedido online.</p>
+            <a class="btn" href="#sabores">Ver cupcakes</a>
+        </div>
+        <img class="hero-image"
+             src="/images/cupcake-red-velvet.png"
+             alt="Cupcake Red Velvet com cobertura cremosa">
+    </header>
+
+    <main class="container">
+        <p class="success" th:if="${mensagem}" th:text="${mensagem}"></p>
+        <p class="error" th:if="${erro}" th:text="${erro}"></p>
+
+        <section id="sabores">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">NOSSO CARDÁPIO</p>
+                    <h2>Escolha seu favorito</h2>
+                </div>
+                <span>Produção artesanal</span>
+            </div>
+
+            <div class="products">
+                <article class="product" th:each="p : ${produtos}">
+                    <img class="cake-image"
+                         th:src="@{'/images/cupcake-' + #strings.toLowerCase(#strings.replace(p.sabor, ' ', '-')) + '.png'}"
+                         th:alt="'Cupcake de ' + ${p.sabor}"
+                         loading="lazy">
+                    <p class="tag" th:text="${p.sabor}"></p>
+                    <h3 th:text="${p.nome}"></h3>
+                    <p class="description" th:text="${p.descricao}"></p>
+                    <div class="product-bottom">
+                        <strong th:text="'R$ '+${#numbers.formatDecimal(p.preco,1,2,'COMMA')}"></strong>
+                        <form th:action="@{/carrinho/adicionar/{id}(id=${p.id})}" method="post">
+                            <button class="btn small">Adicionar</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>Cupcake Gourmet · Projeto acadêmico de intervenção</footer>
+</body>
+</html>

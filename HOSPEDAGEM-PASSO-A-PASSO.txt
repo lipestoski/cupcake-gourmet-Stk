@@ -1,0 +1,52 @@
+CUPCAKE GOURMET — GUIA SIMPLES PARA PUBLICAR NA INTERNET
+
+O QUE JÁ FOI PREPARADO
+- O projeto inclui quatro imagens para os produtos.
+- A página inicial agora também exibe uma foto em destaque no topo.
+- O Dockerfile prepara a aplicação Java 21 para a hospedagem.
+- O sistema usa MySQL; a base de dados será criada na Railway.
+
+ATENÇÃO
+Este ZIP corresponde ao projeto Cupcake Gourmet. Se o trabalho que você quis publicar era o projeto da horta comunitária, não use este ZIP: envie o arquivo correto.
+
+ETAPA 1 — COLOCAR O PROJETO NO GITHUB
+1. Entre em https://github.com e crie uma conta ou faça login.
+2. Clique em New repository.
+3. Dê o nome cupcake-gourmet e escolha Private.
+4. Crie o repositório vazio, sem adicionar README ou outros arquivos.
+5. No repositório, escolha Add file > Upload files.
+6. Extraia este ZIP no computador. Abra a pasta cupcake-gourmet-pronto-para-publicar e envie o CONTEÚDO dela (incluindo as pastas src, docs e os arquivos Dockerfile e pom.xml), não o arquivo ZIP.
+7. Clique em Commit changes.
+
+ETAPA 2 — CRIAR A APLICAÇÃO NA RAILWAY
+1. Entre em https://railway.com e faça login.
+2. Crie um New Project.
+3. Escolha Deploy from GitHub repo e autorize o GitHub, caso seja solicitado.
+4. Selecione o repositório cupcake-gourmet.
+5. Aguarde a compilação. O Dockerfile incluído orienta a Railway a compilar o projeto com Java 21.
+
+ETAPA 3 — CRIAR O BANCO MYSQL
+1. No mesmo projeto Railway, clique em + New.
+2. Escolha Database > MySQL.
+3. Aguarde o banco ficar disponível.
+4. No serviço da aplicação (Cupcake Gourmet), abra Variables e crie estas três variáveis:
+
+DB_URL=jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+DB_USER=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+
+IMPORTANTE: se o serviço do banco tiver outro nome no Railway, substitua MySQL pelo nome que aparece no projeto. Use referências de variáveis da Railway; não cole a senha do banco manualmente nem compartilhe com ninguém.
+
+ETAPA 4 — GERAR O LINK PÚBLICO
+1. Abra o serviço da aplicação Cupcake Gourmet.
+2. Entre em Settings > Networking.
+3. Clique em Generate Domain.
+4. A Railway vai criar um endereço público. Abra esse endereço no navegador para testar a página.
+
+SOBRE O PLANO GRATUITO
+A Railway informa que o plano Free tem uma franquia mensal limitada de uso. Os serviços podem dormir quando ficam ociosos e acordam quando recebem uma nova visita. Se a franquia acabar, os serviços podem parar até o próximo ciclo ou até mudar de plano. Confira os limites atuais antes de publicar e acompanhe o consumo para evitar cobranças inesperadas.
+
+OBSERVAÇÕES DO PROTÓTIPO
+- O PIX e o cartão são apenas opções demonstrativas; não há cobrança real.
+- A página /admin/pedidos não tem autenticação nesta versão e é apenas para demonstração acadêmica.
+- Não use dados pessoais ou reais de clientes no protótipo.

@@ -1,0 +1,21 @@
+CUPCAKE GOURMET - INSTALACAO DAS IMAGENS
+
+1. Extraia o conteudo deste ZIP diretamente na pasta raiz do projeto cupcake-gourmet,
+   a mesma pasta onde esta o arquivo pom.xml.
+   Ao final, a pasta do projeto deve conter aplicar-imagens.ps1 e a pasta imagens.
+
+2. Abra uma SEGUNDA janela do PowerShell e entre na pasta do projeto:
+   cd "C:\Users\Desktop\Desktop\cupcake-gourmet"
+
+3. Execute:
+   powershell -ExecutionPolicy Bypass -File .\aplicar-imagens.ps1
+
+4. Volte para a janela original onde o Java esta rodando. Pressione Ctrl+C para parar
+   a aplicacao e depois execute novamente:
+   mvn spring-boot:run
+
+5. No navegador, atualize http://localhost:8080 com Ctrl+F5.
+
+O script cria backup automatico de index.html e style.css antes de modifica-los.
+As imagens sao ilustracoes fotorealistas geradas por IA, nao fotografias de produtos
+reais da loja. Nenhum preco, sabor, cadastro, carrinho ou pedido e alterado.
