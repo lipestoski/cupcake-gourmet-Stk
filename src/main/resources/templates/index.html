@@ -37,9 +37,9 @@
             <div class="products">
                 <article class="product" th:each="p : ${produtos}">
                     <img class="cake-image"
-                         th:src="@{'/images/cupcake-' + #strings.toLowerCase(#strings.replace(p.sabor, ' ', '-')) + '.png'}"
+                         th:src="${'/images/cupcake-' + #strings.toLowerCase(#strings.replace(p.sabor, ' ', '-')) + '.png'}"
                          th:alt="'Cupcake de ' + ${p.sabor}"
-                         loading="lazy">
+                         loading="eager" decoding="async">
                     <p class="tag" th:text="${p.sabor}"></p>
                     <h3 th:text="${p.nome}"></h3>
                     <p class="description" th:text="${p.descricao}"></p>
